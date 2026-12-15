@@ -1,0 +1,27 @@
+### Válido
+POST http://localhost:8080/api/users
+Content-Type: application/json
+
+{ "name": "Ana", "email": "ana@mail.com", "age": 30, "phone": "600123123",
+  "birthDate": "1995-05-10", "dni": "12345678Z",
+  "address": { "city": "Madrid", "zipCode": "28001" } }
+
+### Inválido: varios errores a la vez
+POST http://localhost:8080/api/users
+Content-Type: application/json
+
+{ "name": "", "email": "no-es-email", "age": 15, "phone": "123",
+  "birthDate": "2999-01-01", "address": { "city": "", "zipCode": "abc" } }
+
+### Validación manual con if (DNI incorrecto)
+POST http://localhost:8080/api/users/manual
+Content-Type: application/json
+
+{ "name": "Ana", "email": "ana@mail.com", "age": 30, "dni": "xxx",
+  "address": { "city": "Madrid", "zipCode": "28001" } }
+
+### @PathVariable validado (id negativo)
+GET http://localhost:8080/api/users/-5
+
+### @RequestParam validado
+GET http://localhost:8080/api/users?page=-1
